@@ -1,0 +1,62 @@
+/**
+ * Signup page logic
+ */
+const API_BASE = 'http://127.0.0.1:8000';
+
+const form = document.getElementById('signupForm');
+const btnText = document.getElementById('btnText');
+const btnSpinner = document.getElementById('btnSpinner');
+const submitBtn = document.getElementById('submitBtn');
+const loadingOverlay = document.getElementById('loadingOverlay');
+
+function setLoading(loading) {
+    if (loading) {
+        btnText.style.display = 'none';
+        btnSpinner.style.display = 'inline-block';
+        submitBtn.disabled = true;
+        loadingOverlay.classList.add('active');
+    } else {
+        btnText.style.display = 'inline';
+        btnSpinner.style.display = 'none';
+        submitBtn.disabled = false;
+        loadingOverlay.classList.remove('active');
+    }
+}
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!username || !email || !password) {
+        Toast.error('Please fill in all fields.');
+        return;
+    }
+
+    setLoading(true);
+
+    try {
+        const res = await fetch(`${API_BASE}/auth/signup`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, email, password }),
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            Toast.success('Account created! Redirecting to login…');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1200);
+        } else {
+            Toast.error(data.detail || data.message || 'Signup failed. Please try again.');
+        }
+    } catch (err) {
+        Toast.error('Network error. Please check your connection.');
+    } finally {
+        setLoading(false);
+    }
+});

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Your personal habit tracking dashboard. View, add, and complete your daily habits." />
+    <title>Dashboard — HabitTracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+
+<body>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-layout">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon">H</span>
+                HabitTracker
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-link active" id="navDashboard">
+                    <span class="link-icon">📊</span>
+                    Dashboard
+                </a>
+                <a class="sidebar-link" id="navAddHabit">
+                    <span class="link-icon">➕</span>
+                    Add Habit
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a class="sidebar-link logout" id="navLogout">
+                    <span class="link-icon">🚪</span>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            <div class="main-header">
+                <div>
+                    <h1>Good day! 👋</h1>
+                    <p>Here's your habit overview for today.</p>
+                </div>
+                <button class="btn btn-primary" id="addHabitBtn">
+                    <span>+ New Habit</span>
+                </button>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="dash-stats">
+                <div class="stat-card">
+                    <div class="stat-label">Total Habits</div>
+                    <div class="stat-value accent" id="totalHabits">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completed Today</div>
+                    <div class="stat-value green" id="completedToday">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completion Rate</div>
+                    <div class="stat-value" id="completionRate">0%</div>
+                </div>
+            </div>
+
+            <!-- Habits List -->
+            <div class="habits-section-header">
+                <h2>Your Habits</h2>
+            </div>
+            <div class="habits-grid" id="habitsGrid">
+                <!-- Populated by JS -->
+            </div>
+        </main>
+
+    </div>
+
+    <!-- ===== ADD HABIT MODAL ===== -->
+    <div class="modal-backdrop" id="addHabitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Habit</h3>
+                <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+            </div>
+            <form id="addHabitForm">
+                <div class="form-group">
+                    <label class="form-label" for="habitName">Habit name</label>
+                    <input class="form-input" type="text" id="habitName" placeholder="e.g. Morning Run, Read 30 mins"
+                        required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="addHabitSubmitBtn">
+                    <span id="addBtnText">Add Habit</span>
+                    <span class="spinner" id="addBtnSpinner" style="display:none;"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/toast.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

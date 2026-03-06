@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Build better habits every day. Track your progress, build streaks, and stay consistent with HabitTracker." />
+  <title>HabitTracker — Build Better Habits Every Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/home.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="navbar-logo">
+      <span class="logo-icon">H</span>
+      HabitTracker
+    </a>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-ghost">Log in</a>
+      <a href="signup.html" class="btn btn-primary">Sign up</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Now in public beta
+      </div>
+      <h1>Build Better Habits Every Day</h1>
+      <p>The simplest way to track your daily habits, build streaks, and create lasting routines. Small steps compound into extraordinary results.</p>
+      <div class="hero-actions">
+        <a href="signup.html" class="btn btn-primary btn-lg">Start Tracking →</a>
+        <a href="#features" class="btn btn-secondary btn-lg">Learn more</a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-visual-card">
+          <div class="check">✓</div>
+          <div class="card-text">
+            <span>Morning Meditation</span>
+            <small>Completed · 12-day streak 🔥</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="features-inner">
+      <div class="features-header">
+        <span class="section-label">Features</span>
+        <h2>Everything you need to build consistency</h2>
+        <p>Simple, powerful tools designed to help you build habits that stick.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon purple">📋</div>
+          <h3>Track Habits</h3>
+          <p>Add your daily habits and check them off as you go. See your progress at a glance from a clean dashboard.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon green">🔥</div>
+          <h3>Build Streaks</h3>
+          <p>Stay motivated with streaks that reward consistency. Watch your streak count grow day after day.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon amber">⚡</div>
+          <h3>Stay Consistent</h3>
+          <p>Get gentle reminders and visual cues that keep you accountable. Consistency creates transformation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-number">10K+</div>
+        <div class="stat-label">Habits tracked</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2.5K+</div>
+        <div class="stat-label">Active users</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">User satisfaction</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="cta-inner">
+      <h2>Ready to build better habits?</h2>
+      <p>Start tracking today and see the difference consistency makes in your life.</p>
+      <a href="signup.html" class="btn btn-white btn-lg">Get started free →</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 HabitTracker. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>
